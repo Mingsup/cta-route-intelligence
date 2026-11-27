@@ -22,6 +22,14 @@ st.markdown("""
 :root {--blue:#2563a6;--teal:#16867a;--orange:#c96b22;--red:#b6423c;--gray:#667085;--line:#d9e0e7;}
 .stApp {background:#f6f8fa;color:#182230}
 [data-testid="stSidebar"] {background:#ffffff;border-right:1px solid #d9e0e7}
+[data-testid="stSidebar"] h1,[data-testid="stSidebar"] h2,[data-testid="stSidebar"] h3,[data-testid="stSidebar"] p,[data-testid="stSidebar"] label,[data-testid="stSidebar"] span {color:#344054!important;opacity:1!important}
+[data-testid="stSidebar"] [role="radiogroup"] label {color:#344054!important;font-weight:520}
+[data-testid="stSidebar"] [data-baseweb="radio"] div {opacity:1!important}
+[data-testid="stSidebar"] [data-baseweb="select"]>div {background:#f8fafc!important;border-color:#aeb7c1!important;opacity:1!important}
+[data-testid="stSidebar"] [data-baseweb="select"] * {color:#344054!important;opacity:1!important}
+[data-testid="stSidebar"] button {color:#ffffff!important;background:#2563a6!important;border-color:#2563a6!important}
+[data-testid="stSidebar"] button * {color:#ffffff!important}
+[data-testid="stSidebar"] hr {border-color:#d0d7de!important}
 .block-container {padding-top:1.25rem;max-width:1440px}
 h1,h2,h3 {letter-spacing:-.015em;color:#182230}.hero {padding:18px 4px 16px;border-bottom:2px solid #d9e0e7;margin-bottom:14px}
 .eyebrow {color:#2563a6;font-size:.75rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}.hero h1{margin:.25rem 0;font-size:1.85rem;line-height:1.25}.hero p{color:#52606d;margin:0;font-size:.95rem}
