@@ -19,29 +19,31 @@ st.set_page_config(page_title="CTA Route Intelligence", page_icon="◉", layout=
 
 st.markdown("""
 <style>
-:root {--navy:#071524;--panel:#0d2238;--blue:#20a4f3;--cyan:#4de3d0;--muted:#9eb1c4;}
-.stApp {background:radial-gradient(circle at 80% 0%,#102c49 0,#071524 38%,#06111e 100%);color:#eef6ff}
-[data-testid="stSidebar"] {background:#081827;border-right:1px solid #193b58}
-.block-container {padding-top:1.4rem;max-width:1480px}
-h1,h2,h3 {letter-spacing:-.025em}.hero {padding:18px 22px;border:1px solid #1b4568;border-radius:18px;background:linear-gradient(135deg,rgba(20,64,99,.85),rgba(8,29,48,.7));margin-bottom:16px}
-.eyebrow {color:#4de3d0;font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero h1{margin:.25rem 0;font-size:2.2rem}.hero p{color:#b9cada;margin:0}
-.metric-card {background:linear-gradient(145deg,#102a44,#0b1d30);border:1px solid #1b4568;border-radius:14px;padding:15px 16px;min-height:108px;box-shadow:0 10px 28px rgba(0,0,0,.17)}
-.metric-label{font-size:.72rem;color:#9eb1c4;text-transform:uppercase;letter-spacing:.08em}.metric-value{font-size:1.7rem;font-weight:750;margin:.15rem 0}.metric-note{font-size:.76rem;color:#72daca}
-.provenance {border-left:4px solid #20a4f3;background:#0d2238;padding:10px 14px;border-radius:7px;color:#c8d8e6;font-size:.84rem}
-.verdict {padding:18px;border-radius:14px;border:1px solid #e8b04a;background:rgba(232,176,74,.09)}
-[data-testid="stMetric"] {background:#0d2238;border:1px solid #1b4568;padding:12px;border-radius:12px}
-[data-testid="stDataFrame"] {border:1px solid #1b4568;border-radius:10px;overflow:hidden}
-.stButton>button,.stDownloadButton>button {border-radius:9px;border:1px solid #248dd0;font-weight:650}
+:root {--blue:#2563a6;--teal:#16867a;--orange:#c96b22;--red:#b6423c;--gray:#667085;--line:#d9e0e7;}
+.stApp {background:#f6f8fa;color:#182230}
+[data-testid="stSidebar"] {background:#ffffff;border-right:1px solid #d9e0e7}
+.block-container {padding-top:1.25rem;max-width:1440px}
+h1,h2,h3 {letter-spacing:-.015em;color:#182230}.hero {padding:18px 4px 16px;border-bottom:2px solid #d9e0e7;margin-bottom:14px}
+.eyebrow {color:#2563a6;font-size:.75rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}.hero h1{margin:.25rem 0;font-size:1.85rem;line-height:1.25}.hero p{color:#52606d;margin:0;font-size:.95rem}
+.metric-card {background:#ffffff;border:1px solid #d9e0e7;border-radius:7px;padding:14px 15px;min-height:104px}
+.metric-label{font-size:.72rem;color:#667085;text-transform:uppercase;letter-spacing:.05em}.metric-value{font-size:1.55rem;font-weight:720;margin:.18rem 0;color:#182230}.metric-note{font-size:.76rem;color:#52606d;line-height:1.35}
+.provenance {border-left:4px solid #2563a6;background:#edf4fb;padding:10px 14px;border-radius:4px;color:#344054;font-size:.84rem;margin-bottom:12px}
+.verdict {padding:16px;border-radius:7px;border:1px solid #e4b06f;background:#fff8ed}
+.insight {background:#ffffff;border:1px solid #d9e0e7;border-left:4px solid #16867a;padding:12px 14px;border-radius:5px;margin:10px 0 16px;color:#344054}
+[data-testid="stMetric"] {background:#ffffff;border:1px solid #d9e0e7;padding:12px;border-radius:7px}
+[data-testid="stDataFrame"] {border:1px solid #d9e0e7;border-radius:6px;overflow:hidden}
+.stButton>button,.stDownloadButton>button {border-radius:5px;border:1px solid #2563a6;font-weight:650}
+[data-testid="stPlotlyChart"] {background:#ffffff;border:1px solid #e2e7ec;border-radius:6px;padding:4px}
 </style>
 """, unsafe_allow_html=True)
 
-BLUE, CYAN, ORANGE, RED, MUTED = "#20a4f3", "#4de3d0", "#ffb454", "#ff6b6b", "#9eb1c4"
+BLUE, TEAL, ORANGE, RED, MUTED = "#2563a6", "#16867a", "#c96b22", "#b6423c", "#7a8491"
 
 
 def chart_style(fig, height=330):
-    fig.update_layout(height=height, margin=dict(l=12, r=12, t=45, b=12), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(8,25,42,.65)", font_color="#dbe9f5", legend_title_text="")
-    fig.update_xaxes(gridcolor="#183750", zerolinecolor="#183750")
-    fig.update_yaxes(gridcolor="#183750", zerolinecolor="#183750")
+    fig.update_layout(height=height, margin=dict(l=18, r=18, t=52, b=28), paper_bgcolor="#ffffff", plot_bgcolor="#ffffff", font_color="#344054", legend_title_text="", title_font_size=16, hoverlabel=dict(bgcolor="#ffffff", font_color="#182230"))
+    fig.update_xaxes(gridcolor="#e7ebef", zerolinecolor="#cfd6dd", linecolor="#aeb7c1", ticks="outside", title_standoff=12)
+    fig.update_yaxes(gridcolor="#e7ebef", zerolinecolor="#cfd6dd", linecolor="#aeb7c1", ticks="outside", title_standoff=12)
     return fig
 
 
@@ -77,8 +79,10 @@ def timeline_figure(baseline, proposed):
     for label, departs in [("Published baseline", baseline), ("Proposed scenario", proposed)]:
         for i, d in enumerate(departs, 1): rows.append({"Schedule": label, "Departure": d, "Trip": f"Bus {i}"})
     frame = pd.DataFrame(rows)
-    fig = px.scatter(frame, x="Departure", y="Schedule", color="Schedule", text="Trip", color_discrete_sequence=[BLUE, CYAN])
+    fig = px.scatter(frame, x="Departure", y="Schedule", color="Schedule", text="Trip", color_discrete_map={"Published baseline": BLUE, "Proposed scenario": TEAL})
     fig.update_traces(marker_size=16, textposition="top center")
+    fig.update_xaxes(title="Departure time")
+    fig.update_yaxes(title="")
     return chart_style(fig, 270)
 
 
@@ -103,7 +107,14 @@ with st.sidebar:
     st.markdown("<div class='eyebrow'>Data status</div>", unsafe_allow_html=True)
     st.caption("◉ Official historical timetable\n\n◆ Synthetic passenger + GPS data\n\n△ Team-proposed rules")
 
-st.markdown(f"<div class='hero'><div class='eyebrow'>{page}</div><h1>Route 11 • Lincoln</h1><p>Northbound at Western Brown Line · Explore evidence before changing service.</p></div>", unsafe_allow_html=True)
+page_questions = {
+    "Operations Overview": "What is happening on this route?",
+    "Timetable Scenario Lab": "What changes if we adjust the timetable?",
+    "Service Reliability": "How reliable is the actual service?",
+    "Equity & Risk Assessment": "Who benefits, who loses, and what could go wrong?",
+    "Decision Center": "Is there enough evidence to proceed?",
+}
+st.markdown(f"<div class='hero'><div class='eyebrow'>{page} · Route 11 Lincoln</div><h1>{page_questions[page]}</h1><p>Northbound at Western Brown Line · Historical schedule case study with clearly labeled synthetic evidence.</p></div>", unsafe_allow_html=True)
 st.markdown("<div class='provenance'><b>Provenance:</b> departures come from a CTA timetable effective September 3, 2017. Passenger and GPS observations are synthetic. The 6:20 departure is a team scenario—not a current schedule or authorized change.</div>", unsafe_allow_html=True)
 
 tt = timetable_demo()
@@ -116,7 +127,7 @@ impact, comparison = compare_schedules(arrivals, baseline, proposed)
 gps_analyzed, reliability = analyze_reliability(gps_demo())
 
 if page == "Operations Overview":
-    st.subheader("Executive pulse")
+    st.subheader("Route performance at a glance")
     base_sim = simulate_waits(arrivals, baseline)
     base_metrics = wait_metrics(base_sim)
     cards([
@@ -135,16 +146,16 @@ if page == "Operations Overview":
     c1, c2 = st.columns([1.1, 1])
     with c1:
         counts = arrivals.copy(); counts["arrival_dt"] = pd.to_datetime(counts["arrival_time"], format="%H:%M")
-        fig = px.bar(counts, x="arrival_dt", y="passenger_count", color="passenger_group", title="Passenger arrivals over time", color_discrete_sequence=[BLUE, CYAN, ORANGE])
+        fig = px.bar(counts, x="arrival_dt", y="passenger_count", color="passenger_group", title="When do modeled passengers arrive?", labels={"arrival_dt":"Passenger arrival time","passenger_count":"Weighted passengers","passenger_group":"Passenger group"}, color_discrete_sequence=[BLUE, TEAL, ORANGE])
         st.plotly_chart(chart_style(fig), use_container_width=True)
     with c2: st.plotly_chart(timeline_figure(baseline, proposed), use_container_width=True)
     c3, c4 = st.columns(2)
     with c3:
-        fig = px.histogram(base_sim[base_sim.served], x="wait_minutes", y="passenger_count", nbins=12, title="Baseline waiting-time distribution", color_discrete_sequence=[BLUE])
+        fig = px.histogram(base_sim[base_sim.served], x="wait_minutes", y="passenger_count", nbins=12, title="How long do passengers wait under the baseline?", labels={"wait_minutes":"Wait time (minutes)","passenger_count":"Weighted passengers"}, color_discrete_sequence=[BLUE])
         st.plotly_chart(chart_style(fig), use_container_width=True)
     with c4:
         hw = pd.DataFrame({"Segment": ["Bus 1→2", "Bus 2→3"] * 2, "Minutes": headways(baseline) + headways(proposed), "Schedule": ["Baseline"]*2+["Proposed"]*2})
-        st.plotly_chart(chart_style(px.bar(hw, x="Segment", y="Minutes", color="Schedule", barmode="group", title="Headway comparison", color_discrete_map={"Baseline":BLUE,"Proposed":CYAN})), use_container_width=True)
+        st.plotly_chart(chart_style(px.bar(hw, x="Segment", y="Minutes", color="Schedule", barmode="group", title="How does departure spacing change?", labels={"Minutes":"Scheduled headway (minutes)"}, color_discrete_map={"Baseline":BLUE,"Proposed":TEAL})), use_container_width=True)
     daily = gps_analyzed.groupby("observation_date", as_index=False)["delay_minutes"].mean()
     st.plotly_chart(chart_style(px.line(daily, x="observation_date", y="delay_minutes", markers=True, title="Synthetic reliability trend · mean departure delay", color_discrete_sequence=[ORANGE]), 300), use_container_width=True)
 
@@ -176,13 +187,24 @@ elif page == "Timetable Scenario Lab":
         ("Harmed", f"{comparison['harmed']:.0f}", "Weighted riders"),
         ("Passenger-min change", fmt(comparison["total_passenger_minutes_change"], ""), "Negative is savings"),
     ])
+    avg_delta = comparison["proposed"]["average"] - comparison["baseline"]["average"]
+    avg_pct = 100 * avg_delta / comparison["baseline"]["average"] if comparison["baseline"]["average"] else np.nan
+    p90_delta = comparison["proposed"]["p90"] - comparison["baseline"]["p90"]
+    direction = "improvement" if avg_delta < 0 else "deterioration" if avg_delta > 0 else "no change"
+    st.markdown(f"<div class='insight'><b>Immediate comparison:</b> Average wait changes by <b>{avg_delta:+.1f} minutes ({avg_pct:+.1f}%)</b>, a modeled {direction}. The 90th-percentile wait changes by <b>{p90_delta:+.1f} minutes</b>. Distributional impacts still matter: {comparison['helped']:.0f} weighted riders are helped and {comparison['harmed']:.0f} are harmed.</div>", unsafe_allow_html=True)
+    comparison_table = pd.DataFrame([
+        {"Measure":"Average wait (min)","Baseline":comparison["baseline"]["average"],"Proposed":comparison["proposed"]["average"],"Absolute change":avg_delta,"Percent change":avg_pct},
+        {"Measure":"90th-percentile wait (min)","Baseline":comparison["baseline"]["p90"],"Proposed":comparison["proposed"]["p90"],"Absolute change":p90_delta,"Percent change":100*p90_delta/comparison["baseline"]["p90"] if comparison["baseline"]["p90"] else np.nan},
+        {"Measure":"Wait over 15 minutes (%)","Baseline":comparison["baseline"]["over_15_pct"],"Proposed":comparison["proposed"]["over_15_pct"],"Absolute change":comparison["proposed"]["over_15_pct"]-comparison["baseline"]["over_15_pct"],"Percent change":np.nan},
+    ])
+    st.dataframe(comparison_table.style.format({"Baseline":"{:.1f}","Proposed":"{:.1f}","Absolute change":"{:+.1f}","Percent change":"{:+.1f}%"}), hide_index=True, use_container_width=True)
     st.plotly_chart(timeline_figure(baseline, proposed), use_container_width=True)
     c1, c2 = st.columns(2)
     melted = impact.melt(id_vars=["passenger_id", "passenger_count"], value_vars=["baseline_wait", "proposed_wait"], var_name="Schedule", value_name="Wait")
     with c1:
-        st.plotly_chart(chart_style(px.histogram(melted, x="Wait", y="passenger_count", color="Schedule", barmode="overlay", title="Waiting-time distributions", color_discrete_sequence=[BLUE,CYAN])), use_container_width=True)
+        st.plotly_chart(chart_style(px.histogram(melted, x="Wait", y="passenger_count", color="Schedule", barmode="overlay", title="How does the waiting-time distribution shift?", labels={"Wait":"Wait time (minutes)","passenger_count":"Weighted passengers"}, color_discrete_sequence=[BLUE,TEAL])), use_container_width=True)
     with c2:
-        colors = [CYAN if x < 0 else RED if x > 0 else MUTED for x in impact.change_minutes.fillna(0)]
+        colors = [TEAL if x < 0 else RED if x > 0 else MUTED for x in impact.change_minutes.fillna(0)]
         fig = go.Figure(go.Bar(x=impact["passenger_id"], y=impact["change_minutes"], marker_color=colors))
         fig.update_layout(title="Per-observation impact · proposed minus baseline", yaxis_title="Wait change (minutes)")
         st.plotly_chart(chart_style(fig), use_container_width=True)
@@ -193,7 +215,7 @@ elif page == "Timetable Scenario Lab":
     st.caption("6:19 saves 2 minutes; 6:21 waits 18 minutes longer. An even 20/20 schedule does not help every passenger.")
     st.subheader("Sensitivity analysis")
     sensitivity = sensitivity_analysis(arrivals, baseline_strings, 1)
-    fig = px.line(sensitivity, x="departure_time", y="average_wait", markers=True, title="Proposed departure time vs. average passenger wait", color_discrete_sequence=[CYAN])
+    fig = px.line(sensitivity, x="departure_time", y="average_wait", markers=True, title="Which departure times reduce average wait—and at what cost?", labels={"departure_time":"Proposed middle departure","average_wait":"Average wait (minutes)"}, color_discrete_sequence=[TEAL])
     fig.add_trace(go.Bar(x=sensitivity.departure_time, y=sensitivity.harmed_over_5, name="Riders harmed >5 min", opacity=.28, yaxis="y2", marker_color=RED))
     fig.update_layout(yaxis2=dict(overlaying="y", side="right", title="Weighted riders harmed >5 min"))
     st.plotly_chart(chart_style(fig, 390), use_container_width=True)
@@ -215,11 +237,11 @@ elif page == "Service Reliability":
         valid = gps_analyzed.dropna(subset=["actual_dt"])
         timeline = valid.melt(id_vars=["scheduled_trip_id","observation_date"], value_vars=["scheduled_dt","actual_dt"], var_name="Type",value_name="Departure")
         st.plotly_chart(chart_style(px.scatter(timeline,x="Departure",y="scheduled_trip_id",color="Type",title="Scheduled vs. actual departures",color_discrete_sequence=[BLUE,ORANGE])),use_container_width=True)
-    with c2: st.plotly_chart(chart_style(px.histogram(valid,x="delay_minutes",color="status",title="Delay distribution",color_discrete_map={"Early":CYAN,"On time":BLUE,"Late":RED})),use_container_width=True)
+    with c2: st.plotly_chart(chart_style(px.histogram(valid,x="delay_minutes",color="status",title="How are departure delays distributed?",labels={"delay_minutes":"Departure delay (minutes)","count":"Records"},color_discrete_map={"Early":TEAL,"On time":BLUE,"Late":RED})),use_container_width=True)
     c3,c4 = st.columns(2)
     with c3:
         status = gps_analyzed.status.value_counts().rename_axis("Status").reset_index(name="Records")
-        st.plotly_chart(chart_style(px.bar(status,x="Status",y="Records",color="Status",title="Departure classification",color_discrete_map={"Early":CYAN,"On time":BLUE,"Late":RED,"Missing":MUTED})),use_container_width=True)
+        st.plotly_chart(chart_style(px.bar(status,x="Status",y="Records",color="Status",title="How many departures are early, on time, late, or missing?",color_discrete_map={"Early":TEAL,"On time":BLUE,"Late":RED,"Missing":MUTED})),use_container_width=True)
     with c4: st.plotly_chart(chart_style(px.box(valid,x="observation_date",y="actual_headway",title="Actual headway variability",color_discrete_sequence=[ORANGE])),use_container_width=True)
     st.dataframe(gps_analyzed[["observation_date","scheduled_trip_id","scheduled_departure","actual_departure","delay_minutes","status","actual_headway"]],hide_index=True,use_container_width=True)
 
