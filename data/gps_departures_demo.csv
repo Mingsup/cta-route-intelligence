@@ -1,0 +1,14 @@
+scheduled_trip_id,scheduled_departure,actual_departure,stop_id,route_id,observation_date,source_type
+11-NB-0600,06:00,06:01,western_brown,11,2026-10-05,synthetic
+11-NB-0622,06:22,06:22,western_brown,11,2026-10-05,synthetic
+11-NB-0640,06:40,06:47,western_brown,11,2026-10-05,synthetic
+11-NB-0600,06:00,05:59,western_brown,11,2026-10-06,synthetic
+11-NB-0622,06:22,06:25,western_brown,11,2026-10-06,synthetic
+11-NB-0640,06:40,06:42,western_brown,11,2026-10-06,synthetic
+11-NB-0600,06:00,06:06,western_brown,11,2026-10-07,synthetic
+11-NB-0622,06:22,,western_brown,11,2026-10-07,synthetic
+11-NB-0640,06:40,06:44,western_brown,11,2026-10-07,synthetic
+11-NB-0600,06:00,06:00,western_brown,11,2026-10-08,synthetic
+11-NB-0622,06:22,06:20,western_brown,11,2026-10-08,synthetic
+11-NB-0640,06:40,06:41,western_brown,11,2026-10-08,synthetic
+

@@ -1,0 +1,16 @@
+passenger_id,arrival_time,passenger_count,passenger_group,source_type
+U01,06:01,2,Non-transfer riders,synthetic
+U02,06:04,2,Non-transfer riders,synthetic
+U03,06:07,2,Non-transfer riders,synthetic
+U04,06:10,2,Non-transfer riders,synthetic
+U05,06:13,2,Non-transfer riders,synthetic
+U06,06:16,2,Non-transfer riders,synthetic
+U07,06:19,2,Non-transfer riders,synthetic
+U08,06:21,2,Non-transfer riders,synthetic
+U09,06:24,2,Non-transfer riders,synthetic
+U10,06:27,2,Non-transfer riders,synthetic
+U11,06:30,2,Non-transfer riders,synthetic
+U12,06:33,2,Non-transfer riders,synthetic
+U13,06:36,2,Non-transfer riders,synthetic
+U14,06:39,2,Non-transfer riders,synthetic
+

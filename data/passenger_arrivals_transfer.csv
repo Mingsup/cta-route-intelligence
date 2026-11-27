@@ -1,0 +1,10 @@
+passenger_id,arrival_time,passenger_count,passenger_group,source_type
+T01,06:17,3,Rail-transfer riders,synthetic
+T02,06:18,7,Rail-transfer riders,synthetic
+T03,06:19,12,Rail-transfer riders,synthetic
+T04,06:20,10,Rail-transfer riders,synthetic
+T05,06:21,8,Rail-transfer riders,synthetic
+T06,06:23,2,Rail-transfer riders,synthetic
+T07,06:31,2,Non-transfer riders,synthetic
+T08,06:36,2,Non-transfer riders,synthetic
+

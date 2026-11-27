@@ -1,0 +1,5 @@
+route_id,direction,stop_id,stop_name,trip_id,departure_time,source_type,source_label
+11,Northbound,western_brown,Western Brown Line,11-NB-0600,06:00,official_historical,CTA timetable effective 2017-09-03
+11,Northbound,western_brown,Western Brown Line,11-NB-0622,06:22,official_historical,CTA timetable effective 2017-09-03
+11,Northbound,western_brown,Western Brown Line,11-NB-0640,06:40,official_historical,CTA timetable effective 2017-09-03
+

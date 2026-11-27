@@ -1,0 +1,6 @@
+feedback_id,passenger_group,sentiment,comment,source_type
+F01,Rail-transfer riders,Concerned,Tight connections need direct observation.,synthetic
+F02,Non-transfer riders,Supportive,More even spacing may be easier to remember.,synthetic
+F03,Rail-transfer riders,Concerned,An early bus could be missed after the train arrives.,synthetic
+F04,Accessibility advocates,Neutral,Review boarding time and accessible transfer paths.,synthetic
+
