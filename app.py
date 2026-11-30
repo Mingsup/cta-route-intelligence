@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import date
+from pathlib import Path
 import html
 import json
 import numpy as np
@@ -97,11 +98,33 @@ def timeline_figure(baseline, proposed):
 if "proposed_minute" not in st.session_state: st.session_state.proposed_minute = 20
 if "scenario_name" not in st.session_state: st.session_state.scenario_name = "Rail-transfer synchronized"
 
+TRANSFER_LAB = "Five-Line Transfer Lab"
+if "workspace" not in st.session_state:
+    st.session_state.workspace = TRANSFER_LAB if st.query_params.get("lab") == "transfers" else "Operations Overview"
+
+
+def open_transfer_lab():
+    st.session_state.workspace = TRANSFER_LAB
+
+
 with st.sidebar:
     st.markdown("### ◉ CTA Route Intelligence")
     st.caption("Decision support • classroom MVP")
-    page = st.radio("Workspace", ["Operations Overview", "Timetable Scenario Lab", "Service Reliability", "Equity & Risk Assessment", "Decision Center"], label_visibility="collapsed")
+    page = st.radio("Workspace", ["Operations Overview", "Timetable Scenario Lab", TRANSFER_LAB, "Service Reliability", "Equity & Risk Assessment", "Decision Center"], key="workspace", label_visibility="collapsed")
     st.divider()
+
+if page == TRANSFER_LAB:
+    st.sidebar.caption("Rail network case study · Blue, Brown, Red, Orange and Green lines")
+    st.sidebar.caption("Real transfer stations · Synthetic riders and train times")
+    lab_html = (Path(__file__).parent / "assets" / "five_line_transfer_lab.html").read_text(encoding="utf-8")
+    if hasattr(st, "iframe"):
+        st.iframe(lab_html, height="content")
+    else:
+        from streamlit.components.v1 import html as embed_html
+        embed_html(lab_html, height=1100, scrolling=True)
+    st.stop()
+
+with st.sidebar:
     st.selectbox("Route", ["11 — Lincoln"], disabled=True)
     st.selectbox("Direction", ["Northbound"], disabled=True)
     st.selectbox("Stop", ["Western Brown Line"], disabled=True)
@@ -228,6 +251,7 @@ elif page == "Timetable Scenario Lab":
     fig.update_layout(yaxis2=dict(overlaying="y", side="right", title="Weighted riders harmed >5 min"))
     st.plotly_chart(chart_style(fig, 390), use_container_width=True)
     st.info("The lowest average is an analytical observation—not an automatic recommendation. Tail impacts, transfers, operations, equity, and approvals still matter.")
+    st.button("Next case: Five-Line Transfer Lab →", on_click=open_transfer_lab)
 
 elif page == "Service Reliability":
     threshold = st.slider("Project-defined late threshold (minutes)", 1, 10, 5)

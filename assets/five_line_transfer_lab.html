@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en"><head><title>Five-Line Transfer Lab</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0}
+#cta-network {--ink:#142137;--muted:#485976;--line:#bdc9d9;--light:#f5f8fd;--blue:#164cba;--yellow:#f9ed96;box-sizing:border-box;max-width:1400px;margin:0 auto;background:var(--light);color:var(--ink);border:1px solid var(--line);font:15px/1.45 Inter,"Segoe UI",sans-serif;color-scheme:light}
+#cta-network *{box-sizing:border-box}
+#cta-network h2,#cta-network h3,#cta-network p{margin:0;color:inherit}
+#cta-network header{background:var(--ink);color:white;padding:11px 18px;font:600 12px/1.4 Consolas,monospace;letter-spacing:.09em;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#cta-network header i{width:30px;height:9px;background:repeating-linear-gradient(110deg,var(--yellow) 0 4px,transparent 4px 7px)}
+#cta-network header span:last-child{margin-left:auto;color:var(--yellow)}
+#cta-network .intro{padding:14px 18px 10px}#cta-network h2{font-size:clamp(23px,3.5vw,34px);font-weight:730;letter-spacing:-.035em}#cta-network .intro p,#cta-network .note{font-size:13px;color:var(--muted)}
+#cta-network .tools{display:flex;gap:12px 20px;align-items:end;flex-wrap:wrap;padding:0 18px 14px}#cta-network label,#cta-network legend{font-size:13px;color:#354560;font-weight:600}#cta-network fieldset{border:0;padding:0;margin:0}#cta-network legend{margin-bottom:3px}
+#cta-network button,#cta-network select{background:#fff;color:var(--ink);border:1px solid #91a2b8;border-radius:3px;min-height:36px;font-weight:600;font-family:inherit;font-size:14px;padding:5px 9px;cursor:pointer}#cta-network select{display:block;margin-top:3px;max-width:100%}
+#cta-network button[aria-pressed=true],#cta-network .play{background:var(--ink);color:white;border-color:var(--ink)}#cta-network :focus-visible{outline:3px solid #995500;outline-offset:2px}
+#cta-network .workspace{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,.92fr);border-block:1px solid var(--line)}
+#cta-network .map-col{min-width:0}#cta-network .net-map{position:relative;isolation:isolate;width:100%}
+#cta-network .net-map{background-color:#eef3f9;background-image:linear-gradient(#b9c6d440 1px,transparent 1px),linear-gradient(90deg,#b9c6d440 1px,transparent 1px);background-size:22px 22px}
+#cta-network .net-map svg{width:100%;height:auto;display:block;overflow:visible}
+#cta-network .place{position:absolute;transform:translate(-50%,0);pointer-events:none;font:600 clamp(11px,1.28vw,14px)/1.12 Inter,sans-serif;background:#f0f5fae8;padding:1px 3px;white-space:nowrap}
+#cta-network .rider{cursor:pointer}#cta-network .legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line);font-size:12px;color:#32425a}
+#cta-network .swatch{display:inline-block;width:14px;height:4px;vertical-align:middle;margin-right:4px}
+#cta-network .clockbar{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;padding:10px 12px;background:#fff;border-top:1px solid var(--line)}
+#cta-network .clockbar output{font:bold 19px/1 Consolas,monospace}#cta-network .clockbar input{flex:1 1 100px;min-width:70px;accent-color:var(--blue)}#cta-network .clockbar label{font-weight:400}
+#cta-network .inspect{padding:12px 14px;background:#fff;border-left:1px solid var(--line);min-width:0}
+#cta-network h3{font-size:17px}#cta-network .who{display:block;width:100%;margin:6px 0}
+#cta-network .trip-state{padding:7px 0;border-block:1px solid var(--line);margin:8px 0;color:var(--blue);font-size:13px}
+#cta-network .legs{list-style:none;padding:0;margin:8px 0 0}#cta-network .legs li{border-left:3px solid var(--c);padding:1px 0 2px 8px;margin-bottom:9px;font-size:12px}
+#cta-network .legs strong,#cta-network .legs span{display:block}#cta-network .legs span{font-variant-numeric:tabular-nums;color:var(--muted)}
+#cta-network .impact{padding:13px 18px}#cta-network .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border-top:2px solid var(--ink);margin-top:6px}
+#cta-network .stats div{padding:6px 0}#cta-network .stats span{display:block;font-size:12px;color:var(--muted)}#cta-network .stats b{display:block;font:650 clamp(18px,2.7vw,27px)/1.3 Consolas,monospace}
+#cta-network .late{color:#96391e}#cta-network .early{color:#096652}#cta-network .summary{color:#3a4962;font-size:13px}
+#cta-network details{border-top:1px solid var(--line);padding:9px 18px;font-size:13px}#cta-network summary{cursor:pointer;font-weight:600}
+#cta-network table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}#cta-network td,#cta-network th{padding:5px 3px;border-bottom:1px solid #d7dfeb;text-align:right}#cta-network td:first-child,#cta-network th:first-child{text-align:left}
+#cta-network a{color:var(--blue)}#cta-network details p{margin:6px 0}#cta-network .tick-note{font-size:12px;color:var(--muted);padding:4px 12px}
+@media(max-width:720px){#cta-network .workspace{grid-template-columns:1fr}#cta-network .inspect{border-left:0;border-top:1px solid var(--line)}#cta-network .legs{display:flex;gap:8px;flex-wrap:wrap}#cta-network .legs li{flex:1 1 145px}#cta-network .net-map{min-height:220px}#cta-network .net-map svg{height:100%;position:absolute;inset:0}#cta-network .net-map{aspect-ratio:650/355}#cta-network .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(pointer:coarse){#cta-network button,#cta-network select{min-height:44px}}
+</style></head><body>
+<section id="cta-network" lang="en" aria-label="CTA five-line transfer simulation">
+  <header><i aria-hidden="true"></i><span>CTA / NETWORK LAB</span><span>FIVE-LINE SIMULATION</span></header>
+  <div class="intro"><h2>Two minutes late. Who misses a connection?</h2><p>Five Chicago rail lines • Synthetic timetables and riders • Chicago local time</p></div>
+  <div class="tools">
+    <label>Train to adjust<select class="service"></select></label>
+    <fieldset class="shift"><legend>Departure shift for this train</legend><button data-value="-2" type="button">2 min early</button> <button data-value="0" type="button">On schedule</button> <button data-value="2" type="button">2 min late</button></fieldset>
+    <fieldset class="view"><legend>Map replay</legend><button data-value="before" type="button">Baseline</button> <button data-value="after" type="button">Adjusted</button></fieldset>
+  </div>
+  <div class="workspace">
+    <div class="map-col">
+      <div class="legend" aria-label="Rail lines"></div>
+      <div class="net-map">
+        <svg viewBox="0 0 650 355" preserveAspectRatio="none" role="img" aria-label="Five lines meet at three transfer stations. Each lettered block is a train. Each person represents one simulated rider.">
+          <g class="tracks"></g><g class="stations"></g><g class="trains"></g><g class="people"></g>
+        </svg>
+      </div>
+      <div class="tick-note">Lettered block: train · Person: rider · Yellow ring: selected rider · Double circle: transfer station</div>
+      <div class="clockbar"><button class="play" type="button">▶ Play</button><output class="clock">06:20</output><input type="range" min="0" max="100" value="20" step=".1" aria-label="Replay time"><label>Speed<select class="speed"><option value="1">1 min / second</option><option value="3">3 min / second</option></select></label></div>
+    </div>
+    <aside class="inspect"><h3>Follow a rider</h3><select class="who" aria-label="Select a rider"></select><p class="trip-state"></p><strong class="verdict"></strong><ol class="legs"></ol></aside>
+  </div>
+  <div class="impact"><h3>Final arrival times across all riders</h3><div class="stats" aria-live="polite"></div><p class="summary"></p></div>
+  <details><summary>Connections by receiving line</summary><p>Each row counts transfers onto that line. A rider who changes trains twice contributes two transfers.</p><table><thead><tr><th>Receiving line</th><th>Transfers</th><th>Caught earlier train</th><th>Missed original train</th></tr></thead><tbody class="breakdown"></tbody></table></details>
+  <details><summary>Model assumptions and station sources</summary><p>The schematic shows selected one-way segments and omits intermediate stops. Each simulated rider follows a fixed itinerary and boards the first available train, including a train departing at the instant the rider is ready. Transfers require two minutes of walking. The selected train shifts by the same amount at every stop. Other trains keep their modeled schedules. Capacity, rerouting and dispatch responses are outside the model.</p><p>Waiting time includes the initial platform wait and any wait after walking to a connection. Totals compare complete journeys. The playback clock controls the map. All passengers and train times are synthetic.</p><p>CTA station information: <a href="https://www.transitchicago.com/station/clkl/" target="_blank" rel="noreferrer">Clark/Lake</a> · <a href="https://www.transitchicago.com/station/full/" target="_blank" rel="noreferrer">Fullerton</a> · <a href="https://www.transitchicago.com/station/roos/" target="_blank" rel="noreferrer">Roosevelt</a></p></details>
+</section>
+<script id="cta-lab-engine">
+function createCtaRailLab() {
+  // Times are minutes after 06:00. Node coordinates and link shapes are schematic.
+  const stops = {
+    dam:['Damen',85,42], cl:['Clark/Lake',310,160], uic:['UIC-Halsted',96,237],
+    ful:['Fullerton',464,73], bel:['Belmont',572,32], wil:['Wilson',483,19],
+    roo:['Roosevelt',454,238], mid:['Midway',207,311],
+    ash:['Ashland',54,126], iit:['35th-Bronzeville-IIT',556,309]
+  };
+  const routes = {
+    B:{name:'Blue Line',label:'B',color:'#1266bf',nodes:['dam','cl','uic'], offsets:[0,10,20],first:0,gap:10,target:10,
+       bends:[[[157,42],[255,140]],[[248,160],[171,237]]]},
+    N:{name:'Brown Line',label:'Br',color:'#864f37',nodes:['cl','ful','bel'],offsets:[0,12,16],first:0,gap:11,target:22,
+       bends:[[[344,160],[431,73]],[[501,73],[542,32]]]},
+    R:{name:'Red Line',label:'R',color:'#c03147',nodes:['roo','ful','wil'],offsets:[0,16,24],first:6,gap:8,target:22,
+       bends:[[[524,203],[524,133]],[[451,60],[451,46]]]},
+    O:{name:'Orange Line',label:'O',color:'#be5914',nodes:['cl','roo','mid'],offsets:[0,8,26],first:3,gap:10,target:23,
+       bends:[[[346,196],[405,196]],[[395,278],[241,278]]]},
+    G:{name:'Green Line',label:'G',color:'#127759',nodes:['ash','cl','roo','iit'],offsets:[0,8,16,22],first:3,gap:12,target:15,
+       bends:[[[169,126],[204,160]],[[337,185],[401,185]],[[495,279],[526,279]]]}
+  };
+  const walk = 2;
+  function leg(line, from, to) {return {line,from,to};}
+  const toLoop=leg('B','dam','cl'), north=leg('N','cl','ful'), redNorth=leg('R','ful','wil');
+  const plans=[
+    ['Northbound to Wilson via two transfers',[toLoop,north,redNorth],[8,9,10,11]],
+    ['Blue to Orange · Midway',[toLoop,leg('O','cl','mid')],[7,9,10,11]],
+    ['Blue to Green · South Side',[toLoop,leg('G','cl','iit')],[8,9,10,12]],
+    ['Blue Line direct',[leg('B','dam','uic')],[8,10,11,12]],
+    ['Brown to Red · Wilson',[north,redNorth],[21,22,23]],
+    ['Green to Orange · Midway',[leg('G','ash','cl'),leg('O','cl','mid')],[13,15,16]],
+    ['Orange to Red · north from Roosevelt',[leg('O','cl','roo'),leg('R','roo','wil')],[21,23,24]],
+    ['Red Line direct',[leg('R','roo','wil')],[21,22,23]],
+    ['Green Line direct',[leg('G','ash','iit')],[14,15,16]]
+  ];
+  const riders=plans.flatMap(([name,legs,times])=>times.map(ready=>({name,legs,ready}))).map((r,i)=>({...r,id:i+1}));
+  function service(selected, shift) {
+    return Object.entries(routes).flatMap(([line,r])=>{
+      const runs=[];
+      for(let nominal=r.first;nominal<=100;nominal+=r.gap){
+        const start=nominal+(line===selected && nominal===r.target?shift:0);
+        runs.push({line,nominal,start,times:r.offsets.map(m=>m+start)});
+      }
+      return runs;
+    });
+  }
+  function journey(person, trains) {
+    let ready=person.ready, wait=0;
+    const legs=[];
+    for(const plan of person.legs){
+      const r=routes[plan.line], from=r.nodes.indexOf(plan.from), to=r.nodes.indexOf(plan.to);
+      const train=trains.find(t=>t.line===plan.line && t.times[from]>=ready);
+      if(!train) return {legs,wait,end:null};
+      const dep=train.times[from], arr=train.times[to];
+      wait+=dep-ready;
+      legs.push({...plan,train,ready,dep,arr});
+      ready=arr+walk;
+    }
+    return {legs,wait,end:legs[legs.length-1].arr};
+  }
+  function compare(selected,shift){
+    const base=service(selected,0), changed=service(selected,shift);
+    const rows=riders.map(p=>{
+      const before=journey(p,base),after=journey(p,changed);
+      return {p,before,after,delta:before.end===null||after.end===null?null:after.end-before.end};
+    });
+    return {before:base,after:changed,rows};
+  }
+  return {stops,routes,riders,walk,compare,service,journey};
+}
+
+(() => {
+  const net=createCtaRailLab(), root=document.getElementById('cta-network');
+  const get=sel=>root.querySelector(sel);
+  const qAll=sel=>[...root.querySelectorAll(sel)];
+  const xy=id=>net.stops[id].slice(1);
+  const name=id=>net.stops[id][0];
+  const time=n=>String(6+Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n)%60).padStart(2,'0');
+  const signed=n=>(n>0?'+':'')+n;
+  const personID=n=>'P'+String(n).padStart(2,'0');
+  const svg=(tag,attrs,parent)=>{
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    Object.entries(attrs).forEach(([key,value])=>node.setAttribute(key,value));
+    parent.appendChild(node);
+    return node;
+  };
+  const state={line:'B',shift:2,view:'after',person:1,minute:20};
+  let model,trainSprites=[],personSprites=[],frame=0,previousFrame=0;
+  const paths={};
+  const stopLabels={dam:[0,-19],cl:[-10,-23],uic:[0,11],ful:[-34,-18],bel:[0,10],wil:[0,-16],
+    roo:[14,10],mid:[0,10],ash:[7,-23],iit:[-43,12]};
+  for(const [key,r] of Object.entries(net.routes)){
+    const option=new Option(r.name+' '+time(r.target)+' · '+name(r.nodes[0]),key);
+    get('.service').add(option);
+    const swatch=document.createElement('span');
+    swatch.innerHTML='<i class="swatch" style="background:'+r.color+'"></i>'+r.name+' '+r.label;
+    get('.legend').appendChild(swatch);
+    paths[key]=r.bends.map((bend,i)=>{
+      const points=[xy(r.nodes[i]),...bend,xy(r.nodes[i+1])];
+      const d=points.map((p,k)=>(k?'L':'M')+p.join(' ')).join(' ');
+      const path=svg('path',{d,fill:'none',stroke:r.color,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'},get('.tracks'));
+      return {path,length:path.getTotalLength()};
+    });
+  }
+  for(const [id,[label,x,y]] of Object.entries(net.stops)){
+    const hub=['cl','roo','ful'].includes(id);
+    svg('circle',{cx:x,cy:y,r:hub?8:4,fill:'#fff',stroke:'#28374a','stroke-width':2},get('.stations'));
+    if(hub) svg('circle',{cx:x,cy:y,r:3,fill:'#28374a'},get('.stations'));
+    const text=document.createElement('span'),offset=stopLabels[id];
+    text.className='place'; text.textContent=label;
+    text.style.left=(x+offset[0])*100/650+'%';text.style.top=(y+offset[1])*100/355+'%';
+    get('.net-map').appendChild(text);
+  }
+  for(const p of net.riders){
+    get('.who').add(new Option(personID(p.id)+' · '+p.name+' · '+time(p.ready),p.id));
+  }
+  function position(train,now){
+    if(now<train.start || now>train.times.at(-1)) return null;
+    const route=net.routes[train.line];
+    const end=train.times.findIndex((t,i)=>i>0&&t>=now);
+    if(end<1) return xy(route.nodes.at(-1));
+    const t0=train.times[end-1], fraction=(now-t0)/(train.times[end]-t0);
+    const segment=paths[train.line][end-1];
+    const point=segment.path.getPointAtLength(segment.length*fraction);
+    return [point.x,point.y];
+  }
+  function platform(stop,id) {
+    const [x,y]=xy(stop);
+    // A fixed slot identifies each person without moving the station itself.
+    const slot=id%12, ring=Math.floor(id/12), angle=2*Math.PI*slot/12;
+    return [x+Math.cos(angle)*(12+ring*4),y+Math.sin(angle)*(12+ring*4)];
+  }
+  function personAt(row,now,locations){
+    const p=row.p, legs=row[state.view].legs;
+    if(now<p.ready) return {label:'Arrives at '+time(p.ready)+' at '+name(p.legs[0].from)};
+    for(let i=0;i<legs.length;i++){
+      const l=legs[i];
+      if(i && now<l.ready){
+        const [x,y]=xy(l.from), [px,py]=platform(l.from,p.id);
+        const fraction=(now-legs[i-1].arr)/net.walk;
+        return {pos:[x+(px-x)*fraction,y+(py-y)*fraction],label:name(l.from)+' · Walking to '+net.routes[l.line].name};
+      }
+      if(now<l.dep) return {pos:platform(l.from,p.id),label:name(l.from)+' · Waiting until '+time(l.dep)};
+      if(now<l.arr){
+        const train=locations.get(l.train);
+        if(!train) continue;
+        const [x,y]=train, slot=p.id%8;
+        return {pos:[x+(slot%4-1.5)*5,y-10-Math.floor(slot/4)*6],label:'Riding the '+net.routes[l.line].name+' to '+name(l.to)};
+      }
+    }
+    if(row[state.view].end===null) return {label:'No further train in the modeled window'};
+    const last=legs.at(-1);
+    return {pos:now<last.arr+1||state.person===p.id?platform(last.to,p.id):null,label:time(last.arr)+' · Arrived at '+name(last.to)};
+  }
+  function makeSprites(){
+    const trains=get('.trains'),people=get('.people');
+    trains.replaceChildren();people.replaceChildren();
+    trainSprites=model[state.view].map(train=>{
+      const r=net.routes[train.line],selected=train.line===state.line&&train.nominal===r.target;
+      const g=svg('g',{},trains);
+      if(selected) svg('rect',{x:-12,y:-9,width:24,height:18,rx:4,fill:'#fbeb85',stroke:'#172642'},g);
+      svg('rect',{x:-9,y:-6,width:18,height:12,rx:2,fill:r.color},g);
+      svg('text',{x:0,y:3.4,'text-anchor':'middle',fill:'#fff','font-family':'Arial','font-size':10,'font-weight':700},g).textContent=r.label;
+      return {g,train};
+    });
+    personSprites=model.rows.map(row=>{
+      const g=svg('g',{'class':'rider'},people);
+      svg('title',{},g).textContent=personID(row.p.id)+' · '+row.p.name;
+      const halo=svg('circle',{r:7,fill:'#ffed91',stroke:'#172642','stroke-width':1.3},g);
+      svg('circle',{r:7,fill:'transparent'},g);
+      // One compact person-shaped data mark per journey. Both layers move with the model.
+      svg('circle',{cx:0,cy:-2.9,r:2,fill:'#172642',stroke:'#fff','stroke-width':.5},g);
+      svg('rect',{x:-2.3,y:-.7,width:4.6,height:5.8,rx:1.5,fill:'#172642',stroke:'#fff','stroke-width':.5},g);
+      g.addEventListener('click',()=>selectPerson(row.p.id));
+      return {row,g,halo};
+    });
+    highlight();
+  }
+  function highlight(){
+    personSprites.forEach(({row,g,halo})=>{
+      const selected=row.p.id===state.person;
+      halo.style.display=selected?'':'none';
+      if(selected) g.parentNode.appendChild(g);
+    });
+  }
+  function move(node,pos){
+    node.style.display=pos?'':'none';
+    if(pos) node.setAttribute('transform','translate('+pos[0]+' '+pos[1]+')');
+  }
+  function paint(){
+    const now=state.minute, locations=new Map();
+    trainSprites.forEach(({g,train})=>{
+      const pos=position(train,now);
+      if(pos) locations.set(train,pos);
+      move(g,pos);
+    });
+    personSprites.forEach(({row,g})=>{
+      const current=personAt(row,now,locations);
+      move(g,current.pos);
+      if(row.p.id===state.person)get('.trip-state').textContent=(state.view==='before'?'Baseline · ':'Adjusted · ')+current.label;
+    });
+    get('.clock').textContent=time(now);
+    get('.clockbar input').value=now;
+    get('.clockbar input').setAttribute('aria-valuetext',time(now));
+  }
+  function inspector(){
+    const row=model.rows.find(r=>r.p.id===state.person);
+    get('.who').value=state.person;
+    const d=row.delta;
+    get('.verdict').textContent=d===null?'Final arrival unavailable in this window':time(row.before.end)+' → '+time(row.after.end)+' · '+(d===0?'Same arrival time':(d>0?'Later by ':'Earlier by ')+Math.abs(d)+' min');
+    get('.verdict').className='verdict '+(d>0?'late':d<0?'early':'');
+    get('.legs').innerHTML=row.p.legs.map((leg,i)=>{
+      const r=net.routes[leg.line], b=row.before.legs[i], a=row.after.legs[i];
+      let change='same train';
+      if(!a||!b) change='no service in window';
+      else if(a.train.nominal!==b.train.nominal) change=a.train.nominal>b.train.nominal?'later train':'earlier train';
+      const stamps=l=>l?time(l.dep)+' → '+time(l.arr):'no further service';
+      return '<li style="--c:'+r.color+'"><strong>'+r.name+' · '+name(leg.from)+' → '+name(leg.to)+'</strong><span>Baseline: '+stamps(b)+'</span><span>Adjusted: '+stamps(a)+' · '+change+'</span></li>';
+    }).join('');
+  }
+  function selectPerson(id){state.person=id;highlight();inspector();paint();}
+  function impacts(){
+    const rows=model.rows, served=rows.filter(r=>r.delta!==null);
+    const sum=f=>served.reduce((total,r)=>total+f(r),0);
+    const totals=Object.fromEntries(Object.keys(net.routes).map(line=>[line,{n:0,earlier:0,later:0}]));
+    let missedPeople=0;
+    for(const row of rows){
+      let missed=false;
+      row.p.legs.slice(1).forEach((leg,j)=>{
+        const b=row.before.legs[j+1], a=row.after.legs[j+1], bucket=totals[leg.line];
+        if(!b||!a)return;
+        bucket.n++;
+        if(a.train.nominal<b.train.nominal)bucket.earlier++;
+        if(a.train.nominal>b.train.nominal){bucket.later++;missed=true;}
+      });
+      if(missed)missedPeople++;
+    }
+    const later=Object.values(totals).reduce((n,v)=>n+v.later,0);
+    const stats=[['Arrive earlier',sum(r=>Number(r.delta<0)),'early'],['Arrive later',sum(r=>Number(r.delta>0)),'late'],
+      ['Same arrival time',sum(r=>Number(r.delta===0)),''],['Net journey time (passenger-min)',signed(sum(r=>r.delta)),'']];
+    get('.stats').innerHTML=stats.map(([title,v,color])=>'<div><span>'+title+'</span><b class="'+color+'">'+v+'</b></div>').join('');
+    get('.summary').textContent=rows.length+' simulated riders. Riders missing an original connection: '+missedPeople+'. Missed connections: '+later+'. Net waiting time: '+signed(sum(r=>r.after.wait-r.before.wait))+' passenger-min.'+(served.length<rows.length?' Incomplete journeys: '+(rows.length-served.length)+'.':'');
+    get('.breakdown').innerHTML=Object.entries(totals).map(([line,v])=>'<tr><th>'+net.routes[line].name+'</th><td>'+v.n+'</td><td>'+v.earlier+'</td><td>'+v.later+'</td></tr>').join('');
+  }
+  function render(){
+    model=net.compare(state.line,state.shift);
+    get('.service').value=state.line;
+    qAll('.shift button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.value)===state.shift));
+    qAll('.view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===state.view));
+    makeSprites();inspector();impacts();paint();
+  }
+  function pause(){if(frame)cancelAnimationFrame(frame);frame=0;previousFrame=0;get('.play').textContent='▶ Play';}
+  function animate(now){
+    if(!previousFrame)previousFrame=now;
+    const elapsed=(now-previousFrame)/1000;
+    if(elapsed>=.06){
+      state.minute=Math.min(100,state.minute+Math.min(elapsed,.35)*Number(get('.speed').value));
+      previousFrame=now;paint();
+    }
+    if(state.minute<100)frame=requestAnimationFrame(animate);else{pause();}
+  }
+  get('.play').onclick=()=>{
+    if(frame){pause();return;}
+    if(state.minute>=100)state.minute=0;
+    get('.play').textContent='Ⅱ Pause';frame=requestAnimationFrame(animate);
+  };
+  get('.clockbar input').oninput=e=>{pause();state.minute=Number(e.target.value);paint();};
+  get('.service').onchange=e=>{
+    state.line=e.target.value;state.minute=Math.max(0,net.routes[state.line].target-1);
+    const next=net.compare(state.line,state.shift).rows;
+    const candidate=next.find(r=>r.delta!==null&&r.delta!==0&&r.p.legs.some(l=>l.line===state.line))
+      ||next.find(r=>r.p.legs.some(l=>l.line===state.line));
+    state.person=candidate.p.id;render();
+  };
+  qAll('.shift button').forEach(b=>b.onclick=()=>{state.shift=Number(b.dataset.value);state.view='after';render();});
+  qAll('.view button').forEach(b=>b.onclick=()=>{state.view=b.dataset.value;render();});
+  get('.who').onchange=e=>selectPerson(Number(e.target.value));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+  render();
+})();
+</script>
+</body></html>
