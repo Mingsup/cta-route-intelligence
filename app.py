@@ -122,6 +122,7 @@ if page == TRANSFER_LAB:
     else:
         from streamlit.components.v1 import html as embed_html
         embed_html(lab_html, height=1100, scrolling=True)
+    st.caption("Made by Mingrui · Special thanks to Wenjian Zhang and Yutian Jiang")
     st.stop()
 
 with st.sidebar:
@@ -339,3 +340,4 @@ elif page == "Decision Center":
     st.markdown("### Data informs. People decide.")
 
 st.caption("CTA Route Intelligence · Northwestern MSDS classroom MVP · No CTA pilot or service change is claimed.")
+st.caption("Made by Mingrui · Special thanks to Wenjian Zhang and Yutian Jiang")
